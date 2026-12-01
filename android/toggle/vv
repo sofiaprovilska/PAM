@@ -31,26 +31,14 @@
 </LinearLayout>
 
 
-package com.example.toggle;
-
-import android.graphics.Color;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.CompoundButton;
-import android.widget.TextView;
-import android.widget.ToggleButton;
-
-import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
 public class MainActivity extends AppCompatActivity {
+     CheckBox cbKurczak, cbAnanas, cbSalata, cbKielbasa;
+     TextView tvCena;
+     Button btnZamow;
 
-    ToggleButton tb;
-    TextView vv;
+    int CENA_BAZOWA = 20;
+    int CENA_DODATKU = 5;
+    int aktualnaCena = CENA_BAZOWA;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -61,21 +49,46 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        tb = findViewById(R.id.tb);
-        vv = findViewById(R.id.tekst);
-        tb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+        cbKurczak = findViewById(R.id.cbKurczak);
+        cbAnanas = findViewById(R.id.cbAnanas);
+        cbSalata = findViewById(R.id.cbSalata);
+        cbKielbasa = findViewById(R.id.cbKielbasa);
+        tvCena = findViewById(R.id.tvCena);
+        btnZamow = findViewById(R.id.btnZamow);
+
+//        cbKurczak.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+//            @Override
+//            public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
+//                if (isChecked) {
+//                    aktualnaCena += CENA_DODATKU;
+//                } else {
+//                    aktualnaCena -= CENA_DODATKU;
+//                }
+//                tvCena.setText("Cena: " + aktualnaCena + " zł");
+//            }
+//        });
+    //}
+
+        CompoundButton.OnCheckedChangeListener listener = new CompoundButton.OnCheckedChangeListener() {
             @Override
-            public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
-                if (tb.isChecked()) {
-                    vv.setText("dziękuje");
-                    buttonView.setBackgroundColor(Color.RED);
-                } else {
-                    vv.setText("");
-                }
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                aktualnaCena = CENA_BAZOWA;
 
+                if (cbKurczak.isChecked()) aktualnaCena += CENA_DODATKU;
+                if (cbAnanas.isChecked()) aktualnaCena += CENA_DODATKU;
+                if (cbSalata.isChecked()) aktualnaCena += CENA_DODATKU;
+                if (cbKielbasa.isChecked()) aktualnaCena += CENA_DODATKU;
+
+                tvCena.setText("Cena: " + aktualnaCena + " zł");
             }
-        } );
+        };
 
+        cbKurczak.setOnCheckedChangeListener(listener);
+        cbAnanas.setOnCheckedChangeListener(listener);
+        cbSalata.setOnCheckedChangeListener(listener);
+        cbKielbasa.setOnCheckedChangeListener(listener);
 
     }
+
+
 }
