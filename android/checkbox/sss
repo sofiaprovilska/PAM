@@ -1,1 +1,126 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Konfigurator Pizzy"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp" />
+
+    <ImageView
+        android:id="@+id/ivPizza"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:src="@drawable/baseline_coronavirus_24"
+        android:scaleType="centerCrop"
+        android:layout_marginBottom="20dp"
+        android:contentDescription="Obrazek pizzy" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wybierz dodatki (+5 zł każdy):"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp" />
+
+    <CheckBox
+        android:id="@+id/cbKurczak"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kurczak (+5 zł)"
+        android:textSize="16sp" />
+
+    <CheckBox
+        android:id="@+id/cbAnanas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ananas (+5 zł)"
+        android:textSize="16sp" />
+
+    <CheckBox
+        android:id="@+id/cbSalata"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sałata (+5 zł)"
+        android:textSize="16sp" />
+
+    <CheckBox
+        android:id="@+id/cbKielbasa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kiełbasa (+5 zł)"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvCena"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Cena: 20 zł"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#D32F2F"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="20dp" />
+
+    <Button
+        android:id="@+id/btnZamow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ZAMÓW"
+        android:textSize="18sp" />
+</LinearLayout>
+
+
+CheckBox cbKurczak, cbAnanas, cbSalata, cbKielbasa;
+     TextView tvCena;
+     Button btnZamow;
+
+    int CENA_BAZOWA = 20;
+    int CENA_DODATKU = 5;
+    int aktualnaCena = CENA_BAZOWA;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        cbKurczak = findViewById(R.id.cbKurczak);
+        cbAnanas = findViewById(R.id.cbAnanas);
+        cbSalata = findViewById(R.id.cbSalata);
+        cbKielbasa = findViewById(R.id.cbKielbasa);
+        tvCena = findViewById(R.id.tvCena);
+        btnZamow = findViewById(R.id.btnZamow);
+
+        CompoundButton.OnCheckedChangeListener listener = new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                aktualnaCena = CENA_BAZOWA;
+
+                if (cbKurczak.isChecked()) aktualnaCena += CENA_DODATKU;
+                if (cbAnanas.isChecked()) aktualnaCena += CENA_DODATKU;
+                if (cbSalata.isChecked()) aktualnaCena += CENA_DODATKU;
+                if (cbKielbasa.isChecked()) aktualnaCena += CENA_DODATKU;
+
+                tvCena.setText("Cena: " + aktualnaCena + " zł");
+            }
+        };
+
+        cbKurczak.setOnCheckedChangeListener(listener);
+        cbAnanas.setOnCheckedChangeListener(listener);
+        cbSalata.setOnCheckedChangeListener(listener);
+        cbKielbasa.setOnCheckedChangeListener(listener);
 
