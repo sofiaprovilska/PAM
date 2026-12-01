@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/baseline_coronavirus_24"
+        android:layout_gravity="center" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:background="@color/black" />
+    <CheckBox
+        android:id="@+id/chb1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Szynka" />
+    <CheckBox
+        android:id="@+id/chb2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ser" />
+    <CheckBox
+        android:id="@+id/chb3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kurczak" />
+    <CheckBox
+        android:id="@+id/chb4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sałata" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="50dp" />
+    <TextView
+        android:id="@+id/tv_suma"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="casual"
+        android:textSize="70dp"
+        android:textStyle="bold"
+        android:text="20 zł"/>
+</LinearLayout>
+
+
+  package com.example.sss;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+    CheckBox cb1, cb2, cb3, cb4;
+    TextView tv1;
+
+    int cenaPizzy = 20;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        cb1 = findViewById(R.id.chb1);
+        cb2 = findViewById(R.id.chb2);
+        cb3 = findViewById(R.id.chb3);
+        cb4 = findViewById(R.id.chb4);
+        tv1 = findViewById(R.id.tv_suma);
+        tv1.setText(cenaPizzy + " zł");
+
+        cb1.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
+                if (cb1.isChecked()) {
+                    cenaPizzy += 5;
+                } else {
+                    cenaPizzy -= 5;
+                }
+                tv1.setText(cenaPizzy + " zł");
+            }
+        });
+        cb2.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
+                if (cb2.isChecked()) {
+                    cenaPizzy += 5;
+                } else {
+                    cenaPizzy -= 5;
+                }
+                tv1.setText(cenaPizzy + " zł");
+            }
+        });
+    }
+    }
