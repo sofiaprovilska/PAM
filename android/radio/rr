@@ -2,3 +2,86 @@
 Tłem tekstu ma być żółty yellow lime salomon.
 Proponuje jak u Krzysia trzy kolory flagi Francji ale jak ktoś ma inne wizje to nie ma problemu - byle nie kolor tła.
 Kolory mają być w resource w colors.xml
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <RadioGroup
+        android:id="@+id/radio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+        <RadioButton
+            android:id="@+id/radioRed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="red"
+
+            />
+        <RadioButton
+            android:id="@+id/radioBlue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="blue"
+
+            />
+        <RadioButton
+            android:id="@+id/radioPink"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="grey"
+
+            />
+    </RadioGroup>
+    <TextView
+        android:id="@+id/text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="wiwiwiwiw"
+        android:background="@color/yellow"/>
+
+
+</LinearLayout>
+
+public class MainActivity extends AppCompatActivity {
+
+    RadioGroup radioGroup;
+    TextView textView;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        radioGroup = findViewById(R.id.radio);
+        textView = findViewById(R.id.text);
+
+        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+
+                if (checkedId == R.id.radioRed) {
+                    textView.setTextColor(Color.RED);
+                }
+                if (checkedId == R.id.radioBlue) {
+                    textView.setTextColor(Color.BLUE);
+                }
+                else if(checkedId == R.id.radioPink){
+                    textView.setTextColor(Color.GRAY);
+                }
+            }
+        });
+    }
+}
